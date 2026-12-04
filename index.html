@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Raymond Jiang</title>
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <header>
+    <h1>Raymond Jiang</h1>
+    <p class="sub">ECE @ UT Austin</p>
+  </header>
+
+  <nav>
+    <a href="#about">about</a>
+    <a href="#experience">experience</a>
+    <a href="#projects">projects</a>
+    <a href="#writing">writing</a>
+  </nav>
+
+  <main>
+    <section id="about" data-tab>
+      <p>Hi, I'm Raymond. I'm an incoming engineer at SpaceX in Palo Alto.
+        I'm mostly into low-level systems and signal processing / machine learning,
+        but I'm curious about a lot of things.</p>
+      <p>
+        <a href="mailto:raymondjiang2014@gmail.com">email</a> ·
+        <a href="https://github.com/ray4477">github</a> ·
+        <a href="https://www.linkedin.com/in/raymondjiang7/">linkedin</a>
+      </p>
+    </section>
+
+    <section id="experience" data-tab>
+      <!-- copy this block per role -->
+      <div class="item">
+        <div class="row"><strong>Role — Company</strong><span class="when">2025 – now</span></div>
+        <p>One or two lines on what you did.</p>
+      </div>
+      <div class="item">
+        <div class="row"><strong>Firmware, Battery Management System — <a href="https://github.com/lhr-solar/BPS">Longhorn Racing Solar</a></strong><span class="when">20XX – 20XX</span></div>
+        <p>CAN bus drivers, PID fan control, and software-in-the-loop testing for the BPS. Some PCB layout and wire harnessing.</p>
+      </div>
+    </section>
+
+    <section id="projects" data-tab>
+      <div class="item">
+        <div class="row"><strong><a href="https://github.com/ray4477/Senior-design-fit-ml">Dance wearables</a></strong><span class="when">2025</span></div>
+        <p>Wearables that track dance movement and reconstruct 3D pose. Senior design.</p>
+      </div>
+      <div class="item">
+        <div class="row"><strong><a href="https://github.com/ray4477/RayOS">RayOS</a></strong></div>
+        <p>Hobby operating system inspired by PintOS and OSDev.</p>
+      </div>
+    </section>
+
+    <section id="writing" data-tab>
+      <ul class="posts">
+        <!-- newest first; one line per post -->
+        <li><a href="writing/hello.html">Hello world</a><span class="date">2026-12-04</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>© 2026 Raymond Jiang</footer>
+
+  <script>
+    const tabs = [...document.querySelectorAll('section[data-tab]')];
+    const links = [...document.querySelectorAll('nav a')];
+    function show() {
+      const id = location.hash.slice(1) || 'about';
+      const target = tabs.find(t => t.id === id) ? id : 'about';
+      tabs.forEach(t => t.classList.toggle('active', t.id === target));
+      links.forEach(a => a.hash === '#' + target
+        ? a.setAttribute('aria-current', 'page')
+        : a.removeAttribute('aria-current'));
+    }
+    addEventListener('hashchange', show);
+    show();
+  </script>
+</body>
+</html>

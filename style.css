@@ -1,0 +1,53 @@
+:root {
+  --fg: #1a1a1a;
+  --muted: #6b6b6b;
+  --line: #e5e5e5;
+  --link: #1a1a1a;
+  --bg: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --fg: #e6e6e6; --muted: #8f8f8f; --line: #2a2a2a; --link: #e6e6e6; --bg: #111; }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 4rem 1.25rem;
+  font: 16px/1.65 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--fg);
+  background: var(--bg);
+}
+
+h1 { font-size: 1.4rem; margin: 0; font-weight: 600; }
+h2 { font-size: 1rem; font-weight: 600; margin: 2rem 0 0.5rem; }
+.sub { color: var(--muted); margin: 0.15rem 0 0; }
+
+a { color: var(--link); text-underline-offset: 3px; text-decoration-color: var(--muted); }
+a:hover { text-decoration-color: currentColor; }
+
+nav { display: flex; gap: 1.25rem; margin: 2rem 0 2.5rem; border-bottom: 1px solid var(--line); }
+nav a {
+  text-decoration: none;
+  color: var(--muted);
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid transparent;
+  margin-bottom: -1px;
+}
+nav a:hover, nav a[aria-current="page"] { color: var(--fg); border-bottom-color: var(--fg); }
+
+/* tabs: with JS only the active one shows; without JS everything stacks */
+.js section[data-tab]:not(.active) { display: none; }
+
+.item { margin-bottom: 1.5rem; }
+.item .row { display: flex; justify-content: space-between; gap: 1rem; }
+.item .when, .date { color: var(--muted); font-size: 0.9rem; white-space: nowrap; }
+.item p { margin: 0.25rem 0 0; }
+
+ul.posts { list-style: none; padding: 0; }
+ul.posts li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.35rem 0; }
+
+img { max-width: 100%; height: auto; border-radius: 4px; }
+
+footer { margin-top: 4rem; color: var(--muted); font-size: 0.9rem; }
