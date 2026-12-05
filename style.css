@@ -43,6 +43,7 @@ nav a:hover, nav a[aria-current="page"] { color: var(--fg); border-bottom-color:
 .item { margin-bottom: 1.5rem; }
 .item .row { display: flex; justify-content: space-between; gap: 1rem; }
 .item .when, .date { color: var(--muted); font-size: 0.9rem; white-space: nowrap; }
+.item .when { font-style: italic; }
 .item p { margin: 0.25rem 0 0; }
 
 ul.posts { list-style: none; padding: 0; }
